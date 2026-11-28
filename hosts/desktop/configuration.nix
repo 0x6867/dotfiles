@@ -46,8 +46,12 @@
     file	# identifies file type
     curl	# transfer data to or from using URLs
     gnupg	# Encrypt and signs data using openpgp
-    vim		
+    vim
+    apfs-fuse
   ];
+
+ #
+ programs.fuse.userAllowOther = true;
 
  # enable COSMIC Desktop DE
  services.displayManager.cosmic-greeter.enable = true;

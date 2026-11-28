@@ -59,12 +59,12 @@
     };
    };
 
-  xdg.configFile."cosmic/com.system76.CosmicBackground/v1/all" = {
-    text = builtins.toJSON {
-     type = "Image";
-     value = "/home/nixos_user/Downloads/rose_pine.png";
-    };
- };
+#  xdg.configFile."cosmic/com.system76.CosmicBackground/v1/all" = {
+#    text = builtins.toJSON {
+#    type = "Image";
+#    value = "/home/nixos_user/Downloads/rose_pine.png";
+#    };
+# };
 
 
   #programs.sone.enable = true;
