@@ -3,69 +3,46 @@
 {
 
    imports = [
+     ../modules/dotfiles.nix
      ../modules/basic_security_tools.nix
-     ../modules/cli_tools.nix
+     #../modules/cli_tools.nix
      #../modules/development.nix
      ../modules/communication.nix
      ../modules/media.nix
      ../modules/1password.nix
      ../modules/firefox.nix
+     ../modules/nvim.nix
+     ../modules/zsh.nix
+     ../modules/git.nix
+     ../modules/nono.nix
+     ../modules/wezterm.nix
+     ../modules/http_utils.nix
+     ../modules/photography.nix
+     ../modules/ai.nix
+     ../modules/nodejs.nix
+     ../modules/remote.nix
+     # home-manager-only module: no NixOS programs.mangohud exists, so this
+     # is imported here rather than from the host config. Desktop-only.
+     ../modules/mangohud.nix
    ];
+
+   # Where this repo lives on the host — target of the out-of-store symlinks
+   # to config/{nvim,zsh,wezterm}. Must be absolute; see modules/dotfiles.nix.
+   dotfiles.root = "/home/nixos_user/dotfiles";
 
    # Basic Home Manager Requirements
    home.username = "nixos_user";
    home.homeDirectory = "/home/nixos_user";
    home.stateVersion = "26.05";
    
-   programs.git = {
-      enable = true;
-      settings.user.name = "0x6867";
-      settings.user.email = "1156977+0x6867@users.noreply.github.com";
-   };
-
-
-   programs.gh =  {
-     enable = true;
-     gitCredentialHelper = {
-       enable = true;
-    }; 
-   };
-
    programs.bash = {
       enable = true;
-      shellAliases = {
-         btw = "echo I user nixos, btw";
-      };
-   };
-
-  # Enable Neovim and set as default text editor
-  programs.neovim = {
-    enable = true;
-    defaultEditor = true;
-    viAlias = true;
-    vimAlias = true;
-
-    #plugins:
-    #plugins = with pkgs.vimPlugins;
-  };  
-
-   programs.mangohud = {
-    enable = true;
-    enableSessionWide = false; # Adds MangoHud to your environment variables
-    settings = {
-      fps = true;
-      cpu_stats = true;
-     gpu_stats = true;
-    };
    };
 
 #  xdg.configFile."cosmic/com.system76.CosmicBackground/v1/all" = {
 #    text = builtins.toJSON {
-#    type = "Image";
-#    value = "/home/nixos_user/Downloads/rose_pine.png";
+#     type = "Image";
+#     value = "/home/nixos_user/Downloads/rose_pine.png";
 #    };
 # };
-
-
-  #programs.sone.enable = true;
 }

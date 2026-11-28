@@ -7,5 +7,4 @@
     #dedicatedServer.openFirewall = true;
   };
 
-
 }
