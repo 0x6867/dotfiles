@@ -42,7 +42,7 @@ config.color_scheme = scheme_for_appearance(wezterm.gui.get_appearance())
 -- config.color_scheme = "Catppuccin Mocha" -- or Macchiato, Frappe, Latte
 -- padding
 
-config.window_padding = { left = '0', right = '0', top = '0', bottom = '1cell' }
+config.window_padding = { left = '1', right = '1', top = '1', bottom = '1cell' }
 config.default_cursor_style = 'BlinkingUnderline'
 
 config.animation_fps = 1
@@ -56,6 +56,11 @@ config.window_decorations = 'RESIZE'
 config.window_background_opacity = 0.8
 config.macos_window_background_blur = 50
 config.hide_tab_bar_if_only_one_tab = true
+
+-- test wayland
+if os.getenv("WAYLAND_DISPLAY") then
+    config.enable_wayland = false
+end
 
 -- Finally, return the configuration to wezterm:
 return config
