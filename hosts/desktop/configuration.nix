@@ -16,6 +16,9 @@
       ../../modules/system/virt-manager.nix
       ../../modules/system/housekeeping.nix
       ../../modules/system/flatpak.nix
+      ../../modules/system/audio.nix
+      ../../modules/system/cosmic.nix
+      ../../modules/system/flatpak.nix
     ];
 
   # Use the systemd-boot EFI boot loader.
@@ -51,12 +54,15 @@
     file	# identifies file type
     curl	# transfer data to or from using URLs
     gnupg	# Encrypt and signs data using openpgp
-    vim		
+    apfs-fuse
   ];
 
+ #
+ programs.fuse.userAllowOther = true;
+
  # enable COSMIC Desktop DE
- services.displayManager.cosmic-greeter.enable = true;
- services.desktopManager.cosmic.enable = true;
+ #services.displayManager.cosmic-greeter.enable = true;
+ #services.desktopManager.cosmic.enable = true;
 
  # fonts setup?
  fonts.packages = with pkgs; [
