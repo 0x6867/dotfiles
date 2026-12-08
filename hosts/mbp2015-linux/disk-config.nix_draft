@@ -1,0 +1,114 @@
+# DRAFT — not imported by anything. Rename to disk-config.nix once confirmed.
+#
+# Disko layout for mbp2015-linux:
+#   GPT -> unencrypted ESP (systemd-boot) + LUKS container holding an ext4 root.
+#
+# This reproduces the filesystem layout the machine boots today, as recorded in
+# hardware-configuration.nix, but with the root wrapped in LUKS:
+#
+#   /      ext4   /dev/disk/by-uuid/4e994690-b12e-42ed-9716-14a21da9c8f0
+#   /boot  vfat   /dev/disk/by-uuid/CF5D-7CEF
+#   swap          /dev/disk/by-uuid/9aba3fa9-1bb5-41a8-a033-9ceace7ff43e
+#
+# >>> APPLYING THIS DESTROYS THE EXISTING INSTALL. <<<
+# There is no in-place conversion from an unencrypted ext4 root to LUKS. disko
+# runs in destroy,format,mount mode and starts from a blank disk.
+#
+# Before this can be used, four things must happen:
+#   1. Confirm the disk path (see `device` below).
+#   2. Add `disko.nixosModules.disko` to the mbp2015-linux block in flake.nix —
+#      only desktop-nix imports it today.
+#   3. Import this file from hosts/mbp2015-linux/configuration.nix.
+#   4. Delete the fileSystems and swapDevices blocks from
+#      hosts/mbp2015-linux/hardware-configuration.nix. disko generates those,
+#      and a second definition of fileSystems."/" is a hard conflict, not a
+#      merge. Compare hosts/desktop/hardware-configuration.nix, which keeps
+#      only kernel modules, hostPlatform, microcode and graphics.
+#
+# Swap is NOT defined here: disko's `filesystem` type has no swapfile option,
+# and its `swap` type only handles block devices. Add this to
+# hosts/mbp2015-linux/configuration.nix instead:
+#
+#   swapDevices = [ { device = "/swapfile"; size = 8192; } ];
+#
+# Size it at or above RAM if you want hibernation to be possible; below RAM it
+# is a plain swapfile and hibernation will fail.
+#
+# Keep a bootable NixOS USB stick to hand. If the initrd cannot unlock the
+# container, that is the only way back in.
+
+{
+  disko.devices = {
+    disk.main = {
+      type = "disk";
+
+      # TODO: confirm before use.
+      #
+      # A 2015 13" MacBook Pro uses a SATA SSD, and
+      # boot.initrd.availableKernelModules lists "ahci" and "sd_mod" (rather
+      # than nvme), so this is very likely /dev/sda.
+      #
+      # Verify on the machine:
+      #   lsblk -o NAME,SIZE,MODEL,SERIAL
+      #
+      # Then prefer the stable by-id path, e.g.
+      #   /dev/disk/by-id/ata-<MODEL>_<SERIAL>
+      # because /dev/sdX can reorder between boots.
+      device = "/dev/sda";
+
+      content = {
+        type = "gpt";
+        partitions = {
+          # Must stay UNENCRYPTED. The Mac firmware and systemd-boot read this
+          # partition before the LUKS container is opened, so it cannot live
+          # inside it.
+          ESP = {
+            size = "1G";
+            type = "EF00"; # GPT type code for "EFI System Partition"
+            content = {
+              type = "filesystem";
+              format = "vfat";
+              mountpoint = "/boot";
+              # fstab-style masks, matching the current hardware-configuration.
+              mountOptions = [ "fmask=0077" "dmask=0077" ];
+            };
+          };
+
+          # Everything else goes inside one LUKS container. Using LVM here
+          # instead would be the way to get separate /home and /nix volumes on
+          # ext4; with a single root these all share one filesystem.
+          cryptroot = {
+            size = "100%";
+            content = {
+              type = "luks";
+
+              # Device-mapper name: appears as /dev/mapper/cryptroot, which is
+              # what disko writes into boot.initrd.luks.devices.
+              name = "cryptroot";
+
+              settings = {
+                # SSD: lets TRIM pass through dm-crypt. Without it the drive
+                # never learns which blocks are free, which degrades it over
+                # time.
+                allowDiscards = true;
+
+                # Install-time key. Uncomment to let disko create the container
+                # without prompting; REMOVE before the installed system is
+                # built so that you are prompted for the passphrase in the
+                # initrd instead.
+                # passwordFile = "/tmp/secret.key";
+              };
+
+              content = {
+                type = "filesystem";
+                format = "ext4";
+                mountpoint = "/";
+                mountOptions = [ "noatime" ];
+              };
+            };
+          };
+        };
+      };
+    };
+  };
+}

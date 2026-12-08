@@ -14,11 +14,15 @@
      ../modules/git.nix
      ../modules/nono.nix
      ../modules/wezterm.nix
+     ../modules/cosmic.nix
      ../modules/http_utils.nix
      ../modules/photography.nix
      ../modules/ai.nix
      ../modules/nodejs.nix
      ../modules/remote.nix
+     ../modules/libreoffice.nix
+     ../modules/synology-drive.nix
+     ../modules/pcloud.nix
      #../modules/steam.nix
      # modules/mangohud.nix is intentionally NOT imported here: Mangohud is
      # desktop-only (it belongs with modules/steam.nix's scope).

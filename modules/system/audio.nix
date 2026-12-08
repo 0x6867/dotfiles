@@ -9,6 +9,5 @@
     pulse.enable = true;
     jack.enable = true; 
   };
-  # Ensure old pulse is disabled
   services.pulseaudio.enable = false;
 }
