@@ -23,6 +23,7 @@
      ../modules/libreoffice.nix
      ../modules/synology-drive.nix
      ../modules/pcloud.nix
+     ../modules/obsidian.nix
      #../modules/steam.nix
      # modules/mangohud.nix is intentionally NOT imported here: Mangohud is
      # desktop-only (it belongs with modules/steam.nix's scope).
