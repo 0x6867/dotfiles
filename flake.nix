@@ -4,7 +4,7 @@
 
    # Inputs for flake
    inputs = {
-      # Official NixOS, Darwin, HM Package Sources
+      # Official NixOS, HM Package Sources
       # Source Packages
       nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-26.11";
       nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
@@ -20,12 +20,6 @@
       # Disko for declaritive partioning and formatting
       disko = {
          url = "github:nix-community/disko";
-         inputs.nixpkgs.follows = "nixpkgs";
-      };
-     
-      # nix-index-database 
-      nix-index-database = {
-         url = "github:nix-community/nix-index-database";
          inputs.nixpkgs.follows = "nixpkgs";
       };
      
