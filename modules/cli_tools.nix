@@ -26,6 +26,7 @@ in
     zoxide
     starship
     lf
+    fastfetch
   ];
 
   # NOTE: shell integration for all of the above is owned by the external
