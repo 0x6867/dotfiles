@@ -7,15 +7,9 @@
       # Official NixOS, Darwin, HM Package Sources
       # Source Packages
       nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-26.11";
-      #nixpkgs_mac.url = "github:nixos/nixpkgs?ref=nixos-26.05";
       nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
       # nixos-hardware.url = "github:nixos/nixos-hardware"
 
-      # Darwin (Mac) Nix package manager
-      darwin = {
-          url = "github:nix-darwin/nix-darwin";
-          inputs.nixpkgs.follows = "nixpkgs";
-      };
       # Home manager
       home-manager = {
          url = "github:nix-community/home-manager/release-26.11";
@@ -45,7 +39,7 @@
      
    };
 
-   outputs = { self, nixpkgs, darwin, home-manager, disko, ... }: {
+   outputs = { self, nixpkgs, home-manager, disko, ... }: {
        nixosConfigurations = {
            desktop-nix = nixpkgs.lib.nixosSystem {
                system = "x86_64-linux";
@@ -73,21 +67,6 @@
                               users.nixos_user = import ./home/mbp2015-linux.nix;
                               backupFileExtension = "backup";
                           };
-                       }
-               ];
-           };
-       };
-       darwinConfigurations = {
-           macbook-nix = darwin.lib.darwinSystem {
-               system = "x86_64-darwin";
-               modules = [
-                   ./hosts/macbook/darwin-configuration.nix
-                       home-manager.darwinModules.home-manager {
-                           home-manager = {
-                               useGlobalpkgs = true;
-                               useUserPackages = true;
-                               users.nix_dev = ./home/macbook.nix;
-                           };
                        }
                ];
            };
