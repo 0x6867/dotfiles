@@ -1,0 +1,19 @@
+# List of stuff to explore for this project:
+
+## Interesting Modules
+
+[] SOPS - Understand how and which secrets are good to use
+[] Age - Something secrets related too?
+[] tack - Simplify flakes?
+[] secretspec - storing secrets for projects. Can use 1pass and or SOPS
+[] devenv - setting up development environments in nix
+
+## General things
+[] - Understand driver and kernel module stuff. Maybe try to increase performance for gaming
+[] - Easy set up of stuff - setting up pcloud drive, synology drive.
+[] - Cosmic figuring out more settings - Adding more date formats
+[] - Play with Niri + Noctalia?
+[] - Get games working well on Desktop
+[] - Maybe make a basic cheatsheet / help doc as i go through this stuff to make commands and recipes easier to remember
+
+
