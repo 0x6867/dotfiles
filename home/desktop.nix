@@ -27,9 +27,8 @@
      ../modules/synology-drive.nix
      ../modules/pcloud.nix
      ../modules/obsidian.nix
-     # home-manager-only module: no NixOS programs.mangohud exists, so this
-     # is imported here rather than from the host config. Desktop-only.
      ../modules/mangohud.nix
+     ../modules/sunshine.nix
    ];
 
    # Where this repo lives on the host — target of the out-of-store symlinks
