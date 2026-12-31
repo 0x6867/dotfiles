@@ -28,7 +28,6 @@
      ../modules/pcloud.nix
      ../modules/obsidian.nix
      ../modules/mangohud.nix
-     ../modules/sunshine.nix
    ];
 
    # Where this repo lives on the host — target of the out-of-store symlinks

@@ -19,6 +19,7 @@
       ../../modules/system/audio.nix
       ../../modules/system/cosmic.nix
       ../../modules/system/flatpak.nix
+      ../../modules/sunshine.nix
     ];
 
   # Use the systemd-boot EFI boot loader.
@@ -111,6 +112,25 @@ hardware.graphics = {
    ];
  };
 nixpkgs.config.packageOverrides = pkgs: { btop = pkgs.btop.override { rocmSupport = true; }; }; #no idea what this is for
+
+# Explicit enable firewall
+#networking.firewall.enable = true;
+networking.nftables.enable = true;
+
+networking.firewall = {
+    enable = true;
+    extraInputRules = ''
+      # Allow Sunshine TCP ports (HTTPS, HTTP, Web UI, RTSP) from private LANs
+      ip saddr { 192.168.30.0/24 } tcp dport { 47984, 47989, 47990, 48010 } accept
+      #ip6 saddr { fc00::/7, fe80::/10 } tcp dport { 47984, 47989, 47990, 48010 } accept
+
+      # Allow Sunshine UDP ports (Video, Control, Audio, Mic) from private LANs
+      ip saddr { 192.168.30.0/24 } udp dport { 47998-48000, 48002, 48010 } accept
+      #ip6 saddr { fc00::/7, fe80::/10 } udp dport { 47998-48000, 48002, 48010 } accept
+    '';
+  };
+
+
 
 #system stateversion on creation
 system.stateVersion = "26.05"; # Did you read the comment?
